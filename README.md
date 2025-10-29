@@ -26,9 +26,18 @@ pip install git+https://github.com/lamewarden/LW_misc.git
 ### For development
 ```bash
 git clone https://github.com/lamewarden/LW_misc.git
-cd LW_misc
+cd LW_misc  
 pip install -e .[dev]
 ```
+
+### Windows Installation Note
+If you encounter NumPy compilation errors on Windows, install NumPy first via conda:
+```bash
+conda install numpy
+# or
+micromamba install numpy -c conda-forge
+```
+Then install this package.
 
 ## Quick Start
 
