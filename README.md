@@ -9,6 +9,10 @@ A collection of useful miscellaneous tools and utilities for image processing, f
 - **extract_images_from_svg**: Extract embedded images from SVG files
 - **masks_convertor**: Convert between different mask formats and extract masks from XML annotations
 
+### Segmentation Tools
+- **predict**: Advanced segmentation prediction using U-Net, SAM, and YOLO models
+- **unet_tools**: U-Net model architecture and utilities for image segmentation
+
 ### File Manipulation Tools
 - **files_manipulators**: Various file handling and manipulation utilities
 
@@ -53,6 +57,21 @@ converter = masks_convertor.MaskConverter()
 masks = converter.xml_to_mask("annotations.xml")
 ```
 
+### Segmentation
+```python
+from lw_misc import predict
+
+# U-Net segmentation
+unet_predictor = predict.UnetPredictor("model.pth", image, bboxes)
+masks = unet_predictor.predict()
+
+# SAM segmentation
+sam_masks = predict.SAM_predict("sam_model.pth", image, bboxes)
+
+# YOLO segmentation
+yolo_masks = predict.Yolo_predict("yolo_model.pt", image, bboxes)
+```
+
 ### File Manipulation
 ```python
 from lw_misc import files_manipulators
@@ -69,6 +88,7 @@ The package includes several command-line utilities:
 - `lw-extract-svg-images`: Extract images from SVG files
 - `lw-convert-masks`: Convert mask formats and extract from XML
 - `lw-manipulate-files`: File manipulation utilities
+- `lw-unet-predict`: U-Net based image segmentation prediction
 
 ## Requirements
 
@@ -77,9 +97,13 @@ The package includes several command-line utilities:
 - OpenCV >= 4.5.0
 - SciPy >= 1.7.0
 - PyTorch >= 1.9.0
+- torchvision >= 0.10.0
 - matplotlib >= 3.4.0
 - Pillow >= 8.0.0
 - lxml >= 4.6.0
+- scikit-image >= 0.18.0
+- ultralytics >= 8.0.0
+- segment-anything >= 1.0
 
 ## License
 

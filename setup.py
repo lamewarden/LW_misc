@@ -30,9 +30,13 @@ setup(
         "opencv-python>=4.5.0",
         "scipy>=1.7.0",
         "torch>=1.9.0",
+        "torchvision>=0.10.0",
         "matplotlib>=3.4.0",
         "Pillow>=8.0.0",
         "lxml>=4.6.0",
+        "scikit-image>=0.18.0",
+        "ultralytics>=8.0.0",
+        "segment-anything>=1.0",
     ],
     extras_require={
         "dev": [
@@ -48,6 +52,7 @@ setup(
             "lw-extract-svg-images=lw_misc.extract_images_from_svg:main",
             "lw-convert-masks=lw_misc.masks_convertor:main",
             "lw-manipulate-files=lw_misc.files_manipulators:main",
+            "lw-unet-predict=lw_misc.predict:main",
         ],
     },
 )

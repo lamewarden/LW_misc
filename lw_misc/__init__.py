@@ -15,6 +15,8 @@ try:
     from . import extract_images_from_svg
     from . import masks_convertor
     from . import files_manipulators
+    from . import predict
+    from . import unet_tools
 except ImportError as e:
     # Handle cases where optional dependencies might not be installed
     import warnings
@@ -25,4 +27,6 @@ __all__ = [
     "extract_images_from_svg",
     "masks_convertor",
     "files_manipulators",
+    "predict",
+    "unet_tools",
 ]
